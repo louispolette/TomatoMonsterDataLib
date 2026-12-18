@@ -1,0 +1,1 @@
+add_page("Hello I am tomato", Name);
