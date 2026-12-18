@@ -15,7 +15,7 @@ SalvageValue: 1000, // Adjust later
 
 Object: #o("TomatoMonster"),
 
-ExtrasRender: #FB("Tomato Monster"),
+ExtrasRender: #FB("TomatoMonster"),
 ExtrasDesc: ["TBA", "[iforgor]\nTBA\n\n[LoulouPopo]\nTBA"],
 
 JumpscareTemplate: function(jumpID, jumpSprite) 
