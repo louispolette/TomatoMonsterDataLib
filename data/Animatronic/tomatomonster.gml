@@ -25,22 +25,18 @@ JumpscareTemplate: function(jumpID, jumpSprite)
         JumpID: jumpID,
         JumpSprite: jumpSprite,
         JumpSide: jumpID == 0 ? -1 : 1,
-        JumpSideVertical: 1
+        JumpSideVertical: -1
     }
 },
 
 JumpscareCount: 2,
 
-/*
-
 Voicelines: 
 {
-	Selection: 
-	DeathQuips: 
-	Deathcoin: 
+	Selection: sfxNOTHING,
+	DeathQuips: sfxNOTHING,
+	Deathcoin: sfxNOTHING
 },
-
-*/
 
 Scream: #sfx("JumpscarePizza"),
 
