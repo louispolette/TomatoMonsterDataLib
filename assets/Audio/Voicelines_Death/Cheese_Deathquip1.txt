@@ -1,0 +1,1 @@
+[["Well, at least it's not stuck in your carpet!", 0], ["It's just in your skin now", 4.5]]
