@@ -29,7 +29,7 @@ JumpscareTemplate: function(jumpID, jumpSprite)
     }
 },
 
-JumpscareCount: 2,
+JumpscareCount: 1,
 
 Voicelines: 
 {
