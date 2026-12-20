@@ -71,7 +71,7 @@ if (CurrentPhase == "InOffice")
         {
             IsRattling = true;
             HeadIndex = 1;
-            audio_play_sound(SOUND_Rattle, 15, true, 0.5);
+            RattleSound = audio_play_sound(SOUND_Rattle, 15, true, 0.5);
         }
     }
 }
