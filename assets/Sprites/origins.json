@@ -1,4 +1,6 @@
 {
-	"TomatoMonster_head": "center",
-	"TomatoMonster_body": "center"
+	"TomatoMonster_head": [ 50, 80 ],
+	"TomatoMonster_body": [ 53, 75 ],
+	"TomatoMonster_arm": [ 37, 124 ],
+	"TomatoMonster_leg": [ 19, 11 ]
 }
