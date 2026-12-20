@@ -1,20 +1,5 @@
 /// IMPORT
 
-if (keyboard_check(vk_numpad1))
-{
-    SpawnTimer = 0;
-}
-
-if (keyboard_check(vk_numpad4))
-{
-    cut_string(-1);
-}
-
-if (keyboard_check(vk_numpad6))
-{
-    cut_string(1);
-}
-
 AI = global.AILevels[ID];
 
 if (CurrentPhase == "Reset" && AI > 0)
@@ -91,7 +76,8 @@ if (CurrentPhase == "Falling")
     
     if (ShoulderL.y > 750)
     {
-        reverb_sound(voc_Helpy_Deathcoin, 0, 0, false, 1);
+        reverb_sound(SOUND_HitFloor, 0, 0, false, 1);
+        block_tokens();
         delete_ragdoll();
         CurrentPhase = "Reset";
     }

@@ -1,3 +1,5 @@
+/// IMPORT
+
 if (!surface_exists(Surf))
 {
     Surf = surface_create(SurfSize, SurfSize);
@@ -8,6 +10,8 @@ draw_clear_alpha(c_white, 0);
 
 if (RagdollCreated)
 {
+    handle_cutting(-1);
+    handle_cutting(1);
     var BodyCenterX = (ShoulderL.x + ShoulderR.x + HipL.x + HipR.x) / 4;
     var BodyCenterY = (ShoulderL.y + ShoulderR.y + HipL.y + HipR.y) / 4;
     var BodyAngle = point_direction(ShoulderL.x, ShoulderL.y, ShoulderR.x, ShoulderR.y);
@@ -55,6 +59,8 @@ if (RagdollCreated)
         if (i == startIndex || i == (startIndex + 1))
         {
             sprite = SPRITE_Leg;
+            var StringCut = (i == startIndex) ? StringCutLeft : StringCutRight
+            subImg = StringCut ? 1 : 0;
             
             if (i == startIndex)
             {
@@ -70,16 +76,21 @@ if (RagdollCreated)
         else
         {
             sprite = SPRITE_Arm;
+            var StringCut = (i == (startIndex + 2)) ? StringCutLeft : StringCutRight;
+            var InAltSpriteAngleRange = (i == (startIndex + 2)) ? (limbAngle > 180 && limbAngle < 360) : (limbAngle < 360 && limbAngle > 150);
+            var UseAltSprite = StringCut && InAltSpriteAngleRange;
+            subImg = UseAltSprite ? 1 : 0;
+            var AngleOffset = UseAltSprite ? -35 : 0;
             
             if (i == (startIndex + 2))
             {
                 xScale *= -1;
-                limbAngle += 215;
+                limbAngle += (215 + AngleOffset);
             }
             else
             {
                 xScale *= 1;
-                limbAngle -= 35;
+                limbAngle += (325 - AngleOffset);
             }
         }
         
@@ -122,15 +133,15 @@ if (RagdollCreated)
 }
 
 surface_reset_target();
-var ScaleSize = 0.45;
+var ScaleSize = SurfScaleMult;
 var _x = oCamera.x + lengthdir_y(Distance, Angle);
 var _y = oCamera.y + lengthdir_x(Distance, Angle);
 var x1 = _x + ((SurfSize / 2) * dcos(Angle) * ScaleSize);
 var y1 = _y + ((SurfSize / 2) * dsin(Angle) * ScaleSize);
 var x2 = _x - ((SurfSize / 2) * dcos(Angle) * ScaleSize);
 var y2 = _y - ((SurfSize / 2) * dsin(Angle) * ScaleSize);
-var zBottom = (256 + (256 * ScaleSize)) - Height;
-var zTop = 256 - (256 * ScaleSize) - Height;
+var zBottom = Height + (256 * ScaleSize);
+var zTop = Height - (256 * ScaleSize);
 var TextureX = 0;
 var TextureWidth = 1;
 var Texture = surface_get_texture(Surf);
