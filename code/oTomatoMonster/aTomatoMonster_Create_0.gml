@@ -7,15 +7,9 @@ SPRITE_Leg = skin_sprite(#s("TomatoMonster_leg"), ID, "idk");
 SOUND_StringCut1 = skin_sound(#sfx("StringCut1"), ID, "sq_stringCut1");
 SOUND_StringCut2 = skin_sound(#sfx("StringCut2"), ID, "sq_stringCut2");
 SOUND_HitFloor = skin_sound(voc_Helpy_Deathcoin, ID, "sq_hitFloor");
+SOUND_Rattle = skin_sound(#sfx("Rattle"), ID, "sq_rattle");
 
-// Add skin support for wire color
-
-/*
-SOUND_Agh = skin_sound(#voc(""), ID, "");
-
-SOUND_Rattle = skin_sound(#sfx(""), ID, "");
-
-*/
+// Add skin support for wire colors
 
 SpawnTimer = 0;
 DescendDelayTime = 2;
@@ -67,6 +61,7 @@ DrawVerletDebug = false;
 DescendedTargetY = 25;
 DescendSpeed = 0.03;
 RagdollCreated = false;
+RattleSound = undefined;
 CurrentPhase = "Reset";
 
 function VerletPoint(arg0, arg1) constructor
@@ -276,6 +271,8 @@ handle_cutting = function(arg0)
         cut_string(-arg0);
     }
 };
+
+exit;
 
 skip_spawn_timer = function()
 {

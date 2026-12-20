@@ -51,6 +51,11 @@ if (CurrentPhase == "InOffice")
         HeadIndex = 2;
         IsRattling = false;
         Fell = true;
+
+        if (RattleSound != undefined && audio_is_playing(RattleSound))
+        {
+            audio_stop_sound(RattleSound);
+        }
     }
     
     if (KillProgress >= TargetKillProgress && !Fell)
@@ -66,6 +71,7 @@ if (CurrentPhase == "InOffice")
         {
             IsRattling = true;
             HeadIndex = 1;
+            audio_play_sound(SOUND_Rattle, 15, true, 1.5);
         }
     }
 }

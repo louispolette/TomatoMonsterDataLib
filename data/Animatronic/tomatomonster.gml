@@ -1,6 +1,6 @@
 Name: "Tomato Monster",
-Mechanic: "Will appear at one of your doorways, swipe your cursor over his wires when he shows up. Doors will stall him, but won't get rid of him",
-Tips: ["Use the doors if you can't immediatly deal with him, this works wether he's at the cameras or the doorway"],
+Mechanic: "Will silently appear on the back of the office. Swipe your cursor over his wires to get rid of him. He will make a rattling sound when he's about to attack, but you'll have to act very quickly by that point",
+Tips: ["Avoid waiting for him to make a sound to deal with him, or else he might catch you at a bad time", "He reappears rather quickly, but takes a while to actually attack you"],
 
 Tags: ["SupportsSkins"],
 
@@ -10,7 +10,7 @@ Tile: #s("Tile_TomatoMonster"),
 
 Lethality: "Manageable",
 ScheduleType: 0,
-DefenseProcedure: ["Cameras", "Office", "Point & Click"],
+DefenseProcedure: ["Office", "Turnaround", "Point & Click"],
 SalvageValue: 1000, // Adjust later
 
 Object: #o("TomatoMonster"),
@@ -24,7 +24,7 @@ JumpscareTemplate: function(jumpID, jumpSprite)
     {
         JumpID: jumpID,
         JumpSprite: jumpSprite,
-        JumpSide: jumpID == 0 ? -1 : 1,
+        JumpSide: 0,
         JumpSideVertical: -1
     }
 },
@@ -33,15 +33,15 @@ JumpscareCount: 2,
 
 Voicelines: 
 {
-	Selection: sfxNOTHING,
-	DeathQuips: sfxNOTHING,
-	Deathcoin: sfxNOTHING
+	Selection: #voc("Cheese_Selection"),
+	DeathQuips: [#voc("Cheese_Deathquip1")],
+	Deathcoin: #voc("Cheese_Deathcoin")
 },
 
 Scream: #sfx("JumpscarePizza"),
 
 Colors: ["Red", "Green"],
 Debut: { Name: "Pizza Tower", Year: 2023 },
-VA: "TBA",
+VA: "N/A",
 AnimatronicSet: "Pizza Tower",
 SalvageHeight: 64

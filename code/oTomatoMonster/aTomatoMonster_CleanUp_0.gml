@@ -1,5 +1,10 @@
 /// IMPORT
 
+if (RattleSound != undefined && audio_is_playing(RattleSound))
+{
+    audio_stop_sound(RattleSound);
+}
+
 sprite_delete(SPRITE_Body);
 sprite_delete(SPRITE_Head);
 sprite_delete(SPRITE_Arm);
